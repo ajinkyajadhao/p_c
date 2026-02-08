@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chocolate Story Final</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+  overflow:hidden;
+  font-family:'Segoe UI',sans-serif;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  flex-direction:column;
+  text-align:center;
+}
+
+/* Scene */
+.scene{
+  position:relative;
+  width:90%;
+  max-width:420px;
+}
+
+/* TD2 */
+#td2{
+  width:200px;
+  margin:auto;
+  display:block;
+  position:relative;
+  z-index:2;
+}
+
+/* TEXT */
+.textBox{
+  margin-top:20px;
+  font-size:18px;
+  line-height:1.7;
+}
+
+.line{
+  display:block;
+  transition:1s;
+}
+
+.eaten{
+  transform:translateX(120%);
+  opacity:0;
+}
+
+/* Bite animation */
+.bite{
+  animation:biteMove .6s infinite alternate;
+}
+
+@keyframes biteMove{
+  from{transform:translateY(0);}
+  to{transform:translateY(15px);}
+}
+
+/* Run right */
+.runRight{
+  animation:runRight 2s forwards;
+}
+
+@keyframes runRight{
+  to{transform:translateX(120vw);}
+}
+
+/* TD3 */
+#td3{
+  width:200px;
+  position:absolute;
+  right:-220px;
+  top:0;
+  display:none;
+  z-index:2;
+}
+
+.drag{
+  animation:drag 2s forwards;
+}
+
+@keyframes drag{
+  from{right:-220px;}
+  to{right:25%;}
+}
+
+/* Vanish */
+.vanish{
+  animation:vanish 2s forwards;
+}
+
+@keyframes vanish{
+  to{
+    opacity:0;
+    transform:scale(0);
+  }
+}
+
+/* FINAL TD4 */
+#final{
+  display:none;
+  margin-top:30px;
+  animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+button{
+  margin-top:25px;
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+  font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+  <!-- TD2 -->
+  <img src="td2.gif" id="td2">
+
+  <!-- TEXT -->
+  <div class="textBox">
+
+    <span class="line">Meri chocolate jaan 🍫💖</span>
+    <span class="line">Tum gussa ho toh main sab chocolates</span>
+    <span class="line">khud kha jaunga 😭</span>
+    <span class="line">Par tumhare bina sab tasteless hai…</span>
+    <span class="line">Smile please baby 💞</span>
+
+  </div>
+
+  <!-- BUTTON -->
+  <button id="angryBtn" onclick="startEat()">
+    Still Angry? 🥺
+  </button>
+
+  <!-- TD3 -->
+  <img src="td3.gif" id="td3">
+
+  <!-- FINAL TD4 -->
+  <div id="final">
+    <img src="td4.gif" width="220"><br>
+
+    <h2>
+      Sorryyyy My Love 🥺💝<br>
+      Mene aapki chocolate khali 😭 sorry<br>
+      aapke liye kuch h jaan 🍫❤️
+    </h2>
+
+    <button onclick="location.href='last.html'">
+      Go To Last Page 💌
+    </button>
+  </div>
+
+</div>
+
+<script>
+
+function startEat(){
+
+  /* 🔥 Button disappears on first click */
+  document.getElementById("angryBtn").style.display="none";
+
+  let lines=document.querySelectorAll(".line");
+  let td2=document.getElementById("td2");
+
+  td2.classList.add("bite");
+
+  /* Eat text line by line */
+  lines.forEach((line,index)=>{
+    setTimeout(()=>{
+      line.classList.add("eaten");
+    },index*1200);
+  });
+
+  /* TD2 run right */
+  setTimeout(()=>{
+    td2.classList.remove("bite");
+    td2.classList.add("runRight");
+  },lines.length*1200+1000);
+
+  /* TD3 drag to middle */
+  setTimeout(()=>{
+    let td3=document.getElementById("td3");
+    td3.style.display="block";
+    td3.classList.add("drag");
+  },lines.length*1200+3000);
+
+  /* TD3 vanish after 2 sec */
+  setTimeout(()=>{
+    document.getElementById("td3").classList.add("vanish");
+  },lines.length*1200+5000);
+
+  /* Show TD4 final */
+  setTimeout(()=>{
+    document.getElementById("final").style.display="block";
+  },lines.length*1200+7000);
+
+}
+
+</script>
+</body>
+</html>

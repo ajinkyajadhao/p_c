@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chocolate Day 🍫</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:black;
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    color:white;
+    text-align:center;
+}
+
+/* Center */
+.scene{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:90%;
+}
+
+/* Heading */
+.bigText{
+    font-size:3.2rem;
+    background:linear-gradient(45deg,#ff4d6d,#ff99ac,#ffc2d1);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:glow 2s infinite alternate,
+              scatter 4s forwards;
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 10px #ff4d6d;}
+    to{text-shadow:0 0 30px #ff99ac;}
+}
+
+@keyframes scatter{
+    to{
+        opacity:0;
+        letter-spacing:20px;
+        transform:scale(1.4);
+    }
+}
+
+/* Chocolates */
+.choco{
+    width:240px;
+    display:none;
+    margin:auto;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-18px);}
+}
+
+/* Bottom long text */
+.bottomText{
+    position:absolute;
+    bottom:-140px;
+    width:100%;
+    font-size:1.3rem;
+    line-height:1.6;
+    min-height:120px;
+    color:#ffc2d1;
+}
+
+/* Button */
+.nextBtn{
+    position:absolute;
+    bottom:-230px;
+    left:50%;
+    transform:translateX(-50%);
+    padding:12px 30px;
+    font-size:1rem;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#ff4d6d,#ff99ac);
+    color:white;
+    cursor:pointer;
+    display:none;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{box-shadow:0 0 10px #ff4d6d;}
+    50%{box-shadow:0 0 25px #ff99ac;}
+    100%{box-shadow:0 0 10px #ff4d6d;}
+}
+
+.nextBtn:hover{
+    transform:translateX(-50%) scale(1.1);
+}
+
+/* Hearts */
+.heart{
+    position:absolute;
+    color:#ff4d6d;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+    <!-- Heading -->
+    <div id="bigText" class="bigText">
+        Happy Chocolate Day My Love 🍫💖
+    </div>
+
+    <!-- KitKat -->
+    <img src="kitkat.png" id="kitkat" class="choco">
+    <div id="text1" class="bottomText"></div>
+    <button id="b1" class="nextBtn" onclick="showDairy()">
+        Next Chocolate 🍫
+    </button>
+
+    <!-- Dairy -->
+    <img src="dairymilk.png" id="dairy" class="choco">
+    <div id="text2" class="bottomText"></div>
+    <button id="b2" class="nextBtn" onclick="showBrownie()">
+        Next Chocolate 🍫
+    </button>
+
+    <!-- Brownie -->
+    <img src="brownie.png" id="brownie" class="choco">
+    <div id="text3" class="bottomText"></div>
+    <button id="b3" class="nextBtn" onclick="goNext()">
+        Final Surprise 🎁
+    </button>
+
+</div>
+
+<script>
+
+/* Floating hearts */
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(20+Math.random()*25)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},500);
+
+
+/* ===== 20-SECOND TEXTS ===== */
+
+let kitkatText =
+"Every time I look at you… my heart feels the same sweetness as my favorite chocolate. " +
+"Just like KitKat — crispy, delightful, and impossible to resist — you add happiness to every little moment of my life. " +
+"With you, even the simplest days feel magical and full of love… 🍫💖";
+
+let dairyText =
+"Like silky Dairy Milk melting slowly… that’s how your love melts my heart. " +
+"Soft, pure, and full of sweetness — you make my world calmer, happier, and more beautiful. " +
+"I could choose your sweetness again and again forever… 🍫✨💝";
+
+let brownieText =
+"Warm like a fresh chocolate brownie… comforting and irresistible. " +
+"That’s how your presence feels to me — cozy, magical, and full of love. " +
+"You are my forever dessert of happiness… 🍫😍";
+
+
+/* Show KitKat */
+
+setTimeout(()=>{
+    document.getElementById("bigText").style.display="none";
+    document.getElementById("kitkat").style.display="block";
+
+    typeWriter(kitkatText,"text1",
+        ()=>document.getElementById("b1").style.display="block"
+    );
+
+},4000);
+
+
+/* Slow typewriter */
+
+function typeWriter(text,id,callback){
+
+    let i=0;
+    let speed=55;
+
+    function typing(){
+        if(i<text.length){
+            document.getElementById(id).innerHTML+=text.charAt(i);
+            i++;
+            setTimeout(typing,speed);
+        }else if(callback){
+            callback();
+        }
+    }
+    typing();
+}
+
+
+/* Hide all */
+
+function hideAll(){
+
+    document.getElementById("kitkat").style.display="none";
+    document.getElementById("dairy").style.display="none";
+
+    document.getElementById("text1").innerHTML="";
+    document.getElementById("text2").innerHTML="";
+
+    document.getElementById("b1").style.display="none";
+    document.getElementById("b2").style.display="none";
+}
+
+
+/* Dairy */
+
+function showDairy(){
+
+    hideAll();
+
+    document.getElementById("dairy").style.display="block";
+
+    typeWriter(dairyText,"text2",
+        ()=>document.getElementById("b2").style.display="block"
+    );
+}
+
+
+/* Brownie */
+
+function showBrownie(){
+
+    hideAll();
+
+    document.getElementById("brownie").style.display="block";
+
+    typeWriter(brownieText,"text3",
+        ()=>document.getElementById("b3").style.display="block"
+    );
+}
+
+
+/* Go next page */
+
+function goNext(){
+    window.location.href="p.html";
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chocolate Day ❤️</title>
+
+<style>
+body{
+  margin:0;
+  background:linear-gradient(135deg,#2b0000,#000);
+  overflow:hidden;
+  font-family:'Segoe UI',sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  text-align:center;
+  color:white;
+}
+
+.scene{
+  position:relative;
+  width:90%;
+  max-width:420px;
+}
+
+/* TD5 Teddy */
+#td5{
+  width:240px;
+  opacity:0;
+  transform:scale(0);
+  animation:popIn 2s ease forwards;
+}
+
+@keyframes popIn{
+  0%{opacity:0; transform:scale(0);} 
+  60%{opacity:1; transform:scale(1.1);} 
+  100%{opacity:1; transform:scale(1);} 
+}
+
+/* Speech Text */
+#speech{
+  margin-top:20px;
+  font-size:18px;
+  line-height:1.8;
+  opacity:0;
+  animation:fadeText 3s ease forwards;
+  animation-delay:2s;
+}
+
+@keyframes fadeText{
+  from{opacity:0; transform:translateY(30px);} 
+  to{opacity:1; transform:translateY(0);} 
+}
+
+/* Button */
+#surpriseBtn{
+  margin-top:25px;
+  padding:12px 26px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  opacity:0;
+  animation:fadeText 2s ease forwards;
+  animation-delay:4s;
+}
+
+/* Vanish animation */
+.vanish{
+  animation:vanish 1.5s forwards;
+}
+
+@keyframes vanish{
+  to{opacity:0; transform:scale(0);} 
+}
+
+/* TD6 */
+#td6{
+  width:260px;
+  display:none;
+  margin:auto;
+  animation:popIn 2s ease forwards;
+}
+
+/* Final Text */
+#finalText{
+  display:none;
+  margin-top:25px;
+  font-size:20px;
+  line-height:1.9;
+  animation:fadeText 3s ease forwards;
+}
+
+.title{
+  font-size:30px;
+  margin-bottom:15px;
+  background:linear-gradient(90deg,#ff9a9e,#fad0c4,#fad0c4);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 10px #ff4d6d;}
+  to{text-shadow:0 0 25px #ff99aa;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="scene" id="scene1">
+
+  <!-- TD5 -->
+  <img src="td5.gif" id="td5">
+
+  <!-- Speech Text -->
+  <div id="speech">
+    Hey Baby… 🥺💖<br><br>
+
+    Don’t eat me sorry for your chocolates jaan 🍫😭<br><br>
+
+    Aapke liye kuch surprise hai mere pass… 🎁✨
+  </div>
+
+  <!-- Button -->
+  <button id="surpriseBtn" onclick="showSurprise()">
+    Open Your Surprise 💝
+  </button>
+
+</div>
+
+
+<!-- TD6 + Final -->
+<div id="scene2" style="display:none; text-align:center;">
+
+  <img src="td6.gif" id="td6">
+
+  <div id="finalText">
+
+    <div class="title">Happy Chocolate Day My Love 🍫❤️</div>
+
+    You are sweeter than every chocolate in this world… 🍫💖<br><br>
+
+    Just like chocolate melts slowly,
+    my heart melts for you more & more every day… 🥺💞<br><br>
+
+    Your smile is my sweetness,
+    your love is my favorite flavor… 🌸🍫<br><br>
+
+    I wish you the most romantic<br><br>
+    I Love You Meri Wifey 😊🫂😘❤️<br><br>
+    Happy Chocolate Day Jaan ❤️✨
+
+  </div>
+
+</div>
+
+
+<script>
+
+function showSurprise(){
+
+  /* Vanish first scene */
+  document.getElementById("scene1").classList.add("vanish");
+
+  setTimeout(()=>{
+
+    document.getElementById("scene1").style.display="none";
+
+    /* Show TD6 scene */
+    document.getElementById("scene2").style.display="block";
+    document.getElementById("td6").style.display="block";
+    document.getElementById("finalText").style.display="block";
+
+  },1500);
+
+}
+
+</script>
+
+</body>
+</html>
